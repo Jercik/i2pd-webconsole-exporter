@@ -43,7 +43,7 @@ mod tests {
 
     #[test]
     fn version_flags_print_name_and_version() {
-        let expected = CliAction::Print("i2pd-webconsole-exporter 1.1.1".to_string());
+        let expected = CliAction::Print("i2pd-webconsole-exporter 1.1.2".to_string());
         assert_eq!(parse(&["--version"]), expected);
         assert_eq!(parse(&["-V"]), expected);
     }
