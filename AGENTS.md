@@ -17,13 +17,13 @@ Pass values as arguments, never as part of the program given to `sh -c`, `bash -
 
 ```bash
 # Log both formatter output and xargs diagnostics.
-find . -name '*.js' -print0 | xargs -0 "${cmd[@]}" >> format.log 2>&1
+find . -type f -name '*.js' -print0 | xargs -0 -r "${cmd[@]}" >> format.log 2>&1
 
 # To log only the formatter, redirect inside a fixed shell program.
-find . -name '*.js' -print0 | xargs -0 sh -c 'exec "$@" >> format.log 2>&1' _ "${cmd[@]}"
+find . -type f -name '*.js' -print0 | xargs -0 -r sh -c 'exec "$@" >> format.log 2>&1' _ "${cmd[@]}"
 ```
 
-The `_` fills `$0` so `"$@"` starts with the executable.
+`-r` prevents GNU `xargs` from running the formatter when no files match. The `_` fills `$0` so `"$@"` starts with the executable.
 
 SSH joins remote command arguments with spaces and the remote shell parses that text again. A local array alone cannot preserve argument boundaries there. Keep the remote command fixed. If it needs a variable argument, have a remote script read the value from stdin and pass it as a quoted argument. For a command that accepts stdin directly: `printf '%s' "$value" | ssh host consume-value`.
 
